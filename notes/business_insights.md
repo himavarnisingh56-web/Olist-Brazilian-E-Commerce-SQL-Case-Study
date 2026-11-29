@@ -16,6 +16,32 @@ The monthly revenue query calculates product revenue from delivered orders using
 
 **Metric definition:** Product revenue is item price, not payment value or freight-inclusive order payment.
 
+### BQ1: Monthly Revenue Analysis
+
+The monthly revenue query calculates product revenue from delivered orders, the number of distinct orders, and average order value (AOV).
+
+**Observed results from the Databricks output:**
+
+| Month | Revenue (BRL) | Orders | Average order value (BRL) |
+|---|---:|---:|---:|
+| September 2016 | 134.97 | 1 | 134.97 |
+| October 2016 | 40,325.11 | 265 | 152.17 |
+| January 2017 | 111,798.36 | 750 | 149.06 |
+| March 2017 | 359,198.85 | 2,546 | 141.08 |
+| June 2017 | 421,923.37 | 3,135 | 134.58 |
+| September 2017 | 607,399.67 | 4,150 | 146.36 |
+| October 2017 | 648,247.65 | 4,478 | 144.76 |
+| November 2017 | 987,765.37 | 7,289 | 135.51 |
+| December 2017 | 726,033.19 | 5,513 | 131.69 |
+
+**Business insights:**
+- Revenue and order volume increased substantially through 2017 in the months shown.
+- November 2017 had the highest revenue among the rows visible in the supplied output: BRL 987,765.37 from 7,289 delivered orders.
+- Revenue declined in December 2017 compared with November 2017 in the displayed results.
+- Average order value varied across the displayed months; higher total revenue was accompanied by increased order volume, not necessarily a higher AOV.
+
+**Interpretation note:** The screenshot shows only part of the query output, so November 2017 is described as the highest month among the visible rows, not necessarily the entire dataset. The query returns months with delivered orders; months with no delivered orders do not appear in this BQ1 result.
+
 ### BQ2: Top 10 Product Categories
 
 The category analysis ranks product categories by revenue and also reports distinct orders and items sold.

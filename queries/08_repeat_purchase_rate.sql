@@ -1,4 +1,4 @@
-%sql
+
 -- =====================================================
 -- BUSINESS QUESTION 8:
 -- REPEAT PURCHASE RATE

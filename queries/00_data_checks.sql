@@ -17,21 +17,21 @@ FROM workspace.olist.orders;
 -- Check 2b: Orders per month (to spot partial months)
 
 SELECT date_trunc('month', order_purchase_timestamp) AS order_month,
-       COUNT(*) AS workspace.olist.orders
+       COUNT(*) AS total_orders
 FROM workspace.olist.orders
 GROUP BY 1
 ORDER BY 1;
 
 -- Check 3a: How many workspace.olist.orders are missing a delivery date?
 
-SELECT COUNT(*) AS total_workspace.olist.orders,
+SELECT COUNT(*) AS total_orders,
        SUM(CASE WHEN order_delivered_customer_date IS NULL THEN 1 ELSE 0 END) AS missing_delivery_date
 FROM workspace.olist.orders;
 
 -- Check 3b: Which statuses do the missing dates belong to?
 
 SELECT order_status,
-       COUNT(*) AS workspace.olist.orders,
+       COUNT(*) AS total_orders,
        SUM(CASE WHEN order_delivered_customer_date IS NULL THEN 1 ELSE 0 END) AS missing_delivery_date
 FROM workspace.olist.orders
 GROUP BY order_status
@@ -47,25 +47,25 @@ WHERE order_status = 'delivered'
 -- Check 4: Is order_id unique in workspace.olist.orders?
 
 SELECT COUNT(*) AS total_rows,
-       COUNT(DISTINCT order_id) AS distinct_workspace.olist.orders
+       COUNT(DISTINCT order_id) AS distinct_orders
 FROM workspace.olist.orders;
 
 -- Check 5: Customer identifiers
 
 SELECT COUNT(DISTINCT customer_id) AS customer_ids,
-       COUNT(DISTINCT customer_unique_id) AS real_workspace.olist.customers
+       COUNT(DISTINCT customer_unique_id) AS unique_customers
 FROM workspace.olist.customers;
 
 -- Check 6a: Rows per order in workspace.olist.order_items
 
 SELECT COUNT(*) AS item_rows,
-       COUNT(DISTINCT order_id) AS workspace.olist.orders_in_items
+       COUNT(DISTINCT order_id) AS orders_in_items
 FROM workspace.olist.order_items;
 
 -- Check 6b: Rows per order in workspace.olist.order_payments
 
 SELECT COUNT(*) AS payment_rows,
-       COUNT(DISTINCT order_id) AS workspace.olist.orders_in_payments
+       COUNT(DISTINCT order_id) AS orders_in_payments
 FROM workspace.olist.order_payments;
 
 -- Check 6c: Revenue from workspace.olist.order_items alone (correct baseline, all statuses)
@@ -100,15 +100,15 @@ GROUP BY oi.order_id;
 
 -- Check 7a: Products with no category at all
 
-SELECT COUNT(*) AS total_workspace.olist.products,
+SELECT COUNT(*) AS total_products,
        SUM(CASE WHEN product_category_name IS NULL THEN 1 ELSE 0 END) AS null_category
 FROM workspace.olist.products;
 
 -- Check 7b: Products with no English category name, split by cause
 
-SELECT CASE WHEN p.product_category_name IS NULL THEN 'no category in workspace.olist.products'
+SELECT CASE WHEN p.product_category_name IS NULL THEN  'no category in products'
             ELSE 'category has no translation' END AS reason,
-       COUNT(*) AS workspace.olist.products
+       COUNT(*) AS product_count
 FROM workspace.olist.products p
 LEFT JOIN workspace.olist.category_translation t
   ON p.product_category_name = t.product_category_name

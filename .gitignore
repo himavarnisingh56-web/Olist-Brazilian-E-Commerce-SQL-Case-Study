@@ -1,1 +1,17 @@
+# Databricks local workspace metadata
+.databricks/
 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/

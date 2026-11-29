@@ -22,7 +22,7 @@ FROM workspace.olist.orders
 GROUP BY 1
 ORDER BY 1;
 
--- Check 3a: How many workspace.olist.orders are missing a delivery date?
+-- Check 3a: How many orders are missing a delivery date?
 
 SELECT COUNT(*) AS total_orders,
        SUM(CASE WHEN order_delivered_customer_date IS NULL THEN 1 ELSE 0 END) AS missing_delivery_date
@@ -35,16 +35,16 @@ SELECT order_status,
        SUM(CASE WHEN order_delivered_customer_date IS NULL THEN 1 ELSE 0 END) AS missing_delivery_date
 FROM workspace.olist.orders
 GROUP BY order_status
-ORDER BY workspace.olist.orders DESC;
+ORDER BY total_orders DESC;
 
--- Check 3c: Delivered workspace.olist.orders that still have no delivery date
+-- Check 3c: Delivered orders that still have no delivery date
 
 SELECT COUNT(*) AS delivered_but_no_date
 FROM workspace.olist.orders
 WHERE order_status = 'delivered'
   AND order_delivered_customer_date IS NULL;
 
--- Check 4: Is order_id unique in workspace.olist.orders?
+-- Check 4: Is order_id unique in orders?
 
 SELECT COUNT(*) AS total_rows,
        COUNT(DISTINCT order_id) AS distinct_orders
@@ -56,13 +56,13 @@ SELECT COUNT(DISTINCT customer_id) AS customer_ids,
        COUNT(DISTINCT customer_unique_id) AS unique_customers
 FROM workspace.olist.customers;
 
--- Check 6a: Rows per order in workspace.olist.order_items
+-- Check 6a: Rows per order in order_items
 
 SELECT COUNT(*) AS item_rows,
        COUNT(DISTINCT order_id) AS orders_in_items
 FROM workspace.olist.order_items;
 
--- Check 6b: Rows per order in workspace.olist.order_payments
+-- Check 6b: Rows per order in order_payments
 
 SELECT COUNT(*) AS payment_rows,
        COUNT(DISTINCT order_id) AS orders_in_payments

@@ -1,6 +1,4 @@
-
 %sql
-
 -- =====================================================
 -- BUSINESS QUESTION 8:
 -- REPEAT PURCHASE RATE
@@ -8,11 +6,10 @@
 
 WITH customer_order_counts AS (
 
-    -- Step 1: Calculate delivered orders per customer
+    -- Step 1: Count delivered orders per unique customer
 
     SELECT
         c.customer_unique_id,
-
         COUNT(DISTINCT o.order_id) AS total_orders
 
     FROM workspace.olist.orders AS o
@@ -22,13 +19,12 @@ WITH customer_order_counts AS (
 
     WHERE o.order_status = 'delivered'
 
-    GROUP BY
-        c.customer_unique_id
+    GROUP BY c.customer_unique_id
 ),
 
 customer_segments AS (
 
-    -- Step 2: Classify customers based on order frequency
+    -- Step 2: Classify customers
 
     SELECT
         customer_unique_id,
@@ -42,10 +38,9 @@ customer_segments AS (
     FROM customer_order_counts
 )
 
--- Step 3: Calculate repeat purchase metrics
+-- Step 3: Calculate repeat purchase rate
 
 SELECT
-
     COUNT(*) AS total_unique_customers,
 
     SUM(

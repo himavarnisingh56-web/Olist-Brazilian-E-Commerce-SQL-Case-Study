@@ -1,6 +1,4 @@
 
-%sql
-
 SELECT
     DATE_TRUNC('MONTH', o.order_purchase_timestamp) AS order_month,
 

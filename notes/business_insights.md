@@ -143,6 +143,27 @@ The query groups delivered orders into three delivery categories: On Time, 1–7
 
 **Business use:** Comparing review scores across delivery categories helps assess whether delivery delays are associated with differences in customer satisfaction. This is an association analysis and does not, by itself, prove that delivery delay caused a particular review score.
 
+### BQ5: Delivery Delay Versus Customer Review Scores
+
+The analysis groups delivered orders into delivery-timing categories and compares the number of orders, average review score, and average delivery delay.
+
+**Validated results from the Databricks output:**
+
+| Delivery category | Orders | Average review score | Average delay (days) |
+|---|---:|---:|---:|
+| On Time | 89,443 | 4.29 | -13.51 |
+| 1–7 Days Late | 3,600 | 2.72 | 3.62 |
+| More Than 7 Days Late | 2,781 | 1.70 | 19.45 |
+
+**Business insights:**
+- On-time deliveries have the highest average review score at 4.29.
+- Orders delivered 1–7 days late have a lower average score of 2.72.
+- Orders delivered more than 7 days late have the lowest average score at 1.70.
+- The results show a clear association between longer delivery delays and lower average customer review scores.
+- The on-time category's average delay is -13.51 days, meaning orders in this group were delivered, on average, before the estimated delivery date.
+
+**Interpretation note:** This is an observational comparison. It shows an association between delivery timing and review scores, but does not establish that delivery delay alone caused the lower scores.
+
 ### BQ6: Payment Methods and Installments
 
 The payment analysis summarizes delivered orders by payment type and examines payment installments, total payment value, and average payment value.

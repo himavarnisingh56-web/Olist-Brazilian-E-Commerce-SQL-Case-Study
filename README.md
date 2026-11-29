@@ -9,6 +9,7 @@ The goal of this case study is to answer 10 business questions using SQL, docume
 - **Dataset:** Olist Brazilian E-Commerce Public Dataset (Kaggle)
 - **SQL environment:** Databricks SQL
 - **Repository:** GitHub
+- **Databricks notebook:** [Open the complete SQL analysis notebook](notebooks/olist_sql_case_study.ipynb)
 - **Analysis scope:** Orders, customers, order items, payments, products, reviews, and sellers
 
 ## Business Questions
@@ -39,6 +40,8 @@ The following findings are based on the queries executed and results recorded du
 
 ```text
 Olist-sql-case-study/
+├── notebooks/
+│   └── olist_sql_case_study.ipynb
 ├── queries/
 │   ├── 00_data_checks.sql
 │   ├── 01_monthly_revenue.sql
@@ -87,9 +90,10 @@ More detail is available in [Data Exploration Notes](notes/data_exploration.md).
 ## How to Use This Repository
 
 1. Review the data exploration notes to understand the dataset and analytical decisions.
-2. Open the SQL files in the `queries/` folder in order.
-3. Run the queries in a Databricks environment where the Olist tables are available under the `workspace.olist` schema.
-4. Review the comments in each query for its business question, approach, and SQL concepts.
+2. Open the [Databricks notebook](notebooks/olist_sql_case_study.ipynb) for the complete analysis with SQL and Markdown explanations.
+3. Alternatively, open the standalone SQL files in the `queries/` folder.
+4. Run the queries in a Databricks environment where the Olist tables are available under the `workspace.olist` schema.
+5. Review the comments in each query for its business question, approach, and SQL concepts.
 
 > Note: The SQL scripts use the Databricks table prefix `workspace.olist`. If your catalog or schema is different, update the table references to match your environment.
 

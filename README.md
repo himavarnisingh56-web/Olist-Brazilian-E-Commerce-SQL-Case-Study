@@ -104,3 +104,32 @@ The project uses the **Olist Brazilian E-Commerce Public Dataset**, made availab
 ## Author
 
 Created as a portfolio project to demonstrate practical SQL, data analysis, data quality validation, and business insight development.
+
+
+## Query Result Screenshots
+
+Selected Databricks SQL outputs from the analysis are included below.
+
+### BQ1 — Monthly Revenue
+
+![Monthly revenue results](screenshots/bq1_monthly_revenue.png)
+
+### BQ2 — Top 10 Product Categories
+
+![Top product categories](screenshots/bq2_top_categories.png)
+
+### BQ5 — Delivery Delay vs. Review Scores
+
+![Delivery delay versus review scores](screenshots/bq5_delivery_vs_reviews.png)
+
+### BQ8 — Repeat Purchase Rate
+
+![Repeat purchase rate](screenshots/bq8_repeat_purchase_rate.png)
+
+### BQ10.1 — Customer Cohort Retention
+
+![Customer cohort retention](screenshots/bq10_cohort_retention.png)
+
+### BQ10.2 — Month 1 Retention Validation
+
+![Month one retention validation](screenshots/bq10_month_one_validation.png)

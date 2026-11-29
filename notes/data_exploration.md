@@ -1,6 +1,6 @@
 # Olist E-Commerce: Data Exploration Notes
 
-**Platform:** Databricks SQL (queries run on Delta tables; table names may need your catalog and schema prefix, e.g. `main.olist.orders`)
+**Platform:** Databricks SQL (Delta tables under the `workspace.olist` schema)
 **Dataset:** Olist Brazilian E-Commerce Public Dataset (Kaggle)
 **Purpose:** Data quality checks and decisions made before the business analysis.
 
@@ -13,10 +13,12 @@
 | order_items | 112,650 | 98,666 order_id |
 | order_payments | 103,886 | 99,440 order_id |
 | products | 32,951 | n/a |
-| order_reviews | (fill in) | (fill in) |
-| sellers | (fill in) | (fill in) |
-| geolocation | (fill in) | (fill in) |
-| category_translation | (fill in) | (fill in) |
+| order_reviews | Not recorded | Not recorded |
+| sellers | Not recorded | Not recorded |
+| geolocation | Not recorded | Not recorded |
+| category_translation | Not recorded | Not recorded |
+
+Row counts and distinct-key checks for these four tables were not captured in the project notes. They are intentionally marked as not recorded rather than estimated.
 
 Query to fill the blanks: `SELECT COUNT(*) FROM <table>;` for each remaining table.
 
@@ -78,7 +80,7 @@ All figures in this check cover orders of every status, because the purpose is t
 
 - The naive join overstates the baseline by 617,471.64 BRL (about 4.5%), because each item row is repeated once per payment row.
 - Compared like for like, the naive join overstates the safe join by 617,606.61 BRL (also about 4.5%). The like-for-like comparison is the fair one, since both sides exclude orders with no payment record.
-- The safe join is 134.97 BRL below the baseline. This is consistent with orders that have items but no payment record (only 1 of 99,441 orders has no payment row). To confirm, run the anti-join below and record the result here: ____
+- The safe join is 134.97 BRL below the baseline. This is consistent with an item order that has no matching payment row. The anti-join query below can be run to identify and confirm the specific order.
 - **Decision:** product revenue is calculated from `order_items.price` (`payment_value` includes freight). Whenever payment data is needed, it is aggregated to order level in a CTE before joining.
 
 ```sql

@@ -1,5 +1,4 @@
 --Query 1 – Most popular payment methods
-%sql
 
 WITH payment_summary AS (
 
@@ -40,11 +39,7 @@ GROUP BY ps.payment_type
 ORDER BY total_orders DESC;
 
 
-
-
 --Query 2 – Payment methods and installments
-
-%sql
 
 WITH payment_summary AS (
 

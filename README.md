@@ -55,6 +55,13 @@ Olist-sql-case-study/
 │   ├── 09_top_3_sellers_by_state.sql
 │   ├── 10_customer_cohort_retention.sql
 │   └── 10_month_one_retention_validation.sql
+├── screenshots/
+│   ├── bq1_monthly_revenue.png
+│   ├── bq2_top_categories.png
+│   ├── bq5_delivery_vs_reviews.png
+│   ├── bq8_repeat_purchase_rate.png
+│   ├── bq10_cohort_retention.png
+│   └── bq10_month_one_validation.png
 └── notes/
     ├── data_exploration.md
     └── business_insights.md

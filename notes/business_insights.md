@@ -22,6 +22,29 @@ The category analysis ranks product categories by revenue and also reports disti
 
 **Business use:** Comparing revenue, order count, and item volume helps distinguish categories that generate high sales value from categories that sell a larger number of items. The query joins the category translation table, so products without a matching translation may not appear in the category output unless handled separately.
 
+### BQ2: Top 10 Product Categories by Revenue
+
+**Validated top 10 results (BRL):**
+
+| Rank | Product category | Revenue | Orders | Items sold |
+|---:|---|---:|---:|---:|
+| 1 | Health & Beauty | 1,233,131.72 | 8,647 | 9,465 |
+| 2 | Watches & Gifts | 1,166,176.98 | 5,495 | 5,859 |
+| 3 | Bed, Bath & Table | 1,023,434.76 | 9,272 | 10,953 |
+| 4 | Sports & Leisure | 954,852.55 | 7,530 | 8,431 |
+| 5 | Computers & Accessories | 888,724.61 | 6,530 | 7,644 |
+| 6 | Furniture & Decor | 711,927.69 | 6,307 | 8,160 |
+| 7 | Housewares | 615,628.69 | 5,743 | 6,795 |
+| 8 | Cool Stuff | 610,204.10 | 3,559 | 3,718 |
+| 9 | Auto | 578,966.65 | 3,810 | 4,140 |
+| 10 | Toys | 471,286.48 | 3,804 | 4,030 |
+
+**Business insights:**
+- Health & Beauty generated the highest revenue among the categories returned.
+- Watches & Gifts ranked second, with revenue above BRL 1.16 million.
+- Bed, Bath & Table had the highest order count and item volume among the displayed top 10 categories.
+- The category with the highest revenue is not necessarily the category with the highest order count or number of items sold.
+
 ### BQ3: Revenue and Order Share by State
 
 The state analysis calculates delivered-order revenue and order count by customer state, then calculates each state's percentage share of overall revenue and orders.

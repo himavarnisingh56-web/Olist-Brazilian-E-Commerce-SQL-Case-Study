@@ -110,6 +110,33 @@ The delivery analysis compares actual customer delivery dates with estimated del
 
 **Business use:** State-level late-delivery rates can help identify regions where logistics performance may need investigation. The analysis excludes delivered orders with missing actual or estimated delivery dates, as documented in the data exploration notes.
 
+### BQ4: Late Delivery Analysis
+
+The delivery analysis measures delivered orders that arrived after the estimated delivery date and calculates the late-delivery percentage by customer state.
+
+**Highest late-delivery percentages visible in the supplied output:**
+
+| State | Delivered orders | Late orders | Late-delivery rate |
+|---|---:|---:|---:|
+| AL | 397 | 95 | 23.93% |
+| MA | 717 | 141 | 19.67% |
+| PI | 476 | 76 | 15.97% |
+| CE | 1,279 | 196 | 15.32% |
+| SE | 335 | 51 | 15.22% |
+| BA | 3,256 | 457 | 14.04% |
+| RJ | 12,350 | 1,664 | 13.47% |
+| TO | 274 | 35 | 12.77% |
+| PA | 946 | 117 | 12.37% |
+| ES | 1,995 | 244 | 12.23% |
+
+**Business insights:**
+- Alagoas (AL) has the highest late-delivery percentage among the states shown, at 23.93%.
+- Maranhão (MA) is next at 19.67%.
+- These rates identify states where delivery performance may deserve closer investigation.
+- State comparisons should consider the number of delivered orders as well as the percentage; smaller states have fewer observations.
+
+**Scope note:** The screenshot shows the first 15 rows sorted by late-delivery percentage. The table above records the first 10 visible rows only.
+
 ### BQ5: Delivery Delay Versus Review Scores
 
 The query groups delivered orders into three delivery categories: On Time, 1–7 Days Late, and More Than 7 Days Late. It compares the number of orders and average review score for each category.

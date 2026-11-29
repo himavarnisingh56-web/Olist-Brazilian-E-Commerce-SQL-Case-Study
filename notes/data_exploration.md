@@ -20,7 +20,7 @@
 
 Row counts and distinct-key checks for these four tables were not captured in the project notes. They are intentionally marked as not recorded rather than estimated.
 
-Query to fill the blanks: `SELECT COUNT(*) FROM <table>;` for each remaining table.
+To complete the inventory, run `SELECT COUNT(*) FROM workspace.olist.<table>;` for each of the four tables marked Not recorded. Record the row count and distinct primary-key count where applicable.
 
 ## Check 1: Order status
 
@@ -44,7 +44,7 @@ Query to fill the blanks: `SELECT COUNT(*) FROM <table>;` for each remaining tab
 - Data runs from 2016-09-04 to 2018-10-17.
 - Sparse months: 2016-09 (4 orders), 2016-10 (324), 2016-12 (1), 2018-09 (16), 2018-10 (4). 2016-11 has no orders at all. Steady volume starts in 2017-01 (800 orders).
 - The 2016 months look like a ramp-up period. The 2018-09 and 2018-10 figures are far too low to be a real sales drop, so they are most likely an extraction cutoff or incomplete data in the dataset.
-- **Decision:** monthly trend and growth analysis covers 2017-01 to 2018-08 only (rule: exclude months with fewer than 500 orders). Overall totals use all delivered orders.
+- **Decision:** monthly revenue and month-over-month growth queries include all months represented by delivered orders. Interpret the very low-volume months at the beginning and end of the dataset cautiously; the analysis does not apply a 500-order cutoff. Overall totals use all delivered orders.
 
 ## Check 3: Missing delivery dates
 
@@ -103,7 +103,7 @@ GROUP BY oi.order_id;
 | # | Decision |
 |---|---|
 | 1 | Revenue and delivery analysis use delivered orders only |
-| 2 | Monthly trends cover 2017-01 to 2018-08 (months with 500+ orders) |
+| 2 | Monthly trend queries include all delivered-order months; sparse months are flagged for cautious interpretation |
 | 3 | Delivery analysis excludes the 8 delivered orders with no delivery date |
 | 4 | No deduplication needed on orders |
 | 5 | Repeat-purchase analysis uses `customer_unique_id` |

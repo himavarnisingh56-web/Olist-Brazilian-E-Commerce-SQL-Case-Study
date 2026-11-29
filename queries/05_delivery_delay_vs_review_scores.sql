@@ -1,6 +1,4 @@
 
-%sql
-
 WITH review_data AS (
 
     SELECT

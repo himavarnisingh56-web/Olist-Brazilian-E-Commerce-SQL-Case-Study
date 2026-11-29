@@ -1,55 +1,55 @@
 
-%sql
-
--- =====================================================
+-- ============================================================
 -- BUSINESS QUESTION 7:
 -- MONTH-OVER-MONTH REVENUE GROWTH
--- =====================================================
+-- ============================================================
+-- Objective:
+-- Calculate monthly revenue and measure percentage growth
+-- compared with the previous calendar month.
+--
+-- Revenue Definition:
+-- SUM(order_items.price) for delivered orders.
+--
+-- SQL Concepts:
+-- CTEs, INNER JOIN, DATE_TRUNC, EXPLODE, SEQUENCE,
+-- COALESCE, LAG(), TRY_DIVIDE, CASE
+-- ============================================================
 
-WITH order_payment_summary AS (
+WITH monthly_revenue AS (
 
-    -- Step 1: Calculate total payment per order
-
-    SELECT
-        order_id,
-        SUM(payment_value) AS order_revenue
-
-    FROM workspace.olist.order_payments
-
-    GROUP BY order_id
-),
-
-monthly_revenue AS (
-
-    -- Step 2: Calculate monthly revenue
+    -- Step 1: Calculate monthly product revenue
 
     SELECT
         CAST(
-            DATE_TRUNC('MONTH', o.order_purchase_timestamp)
-            AS DATE
+            DATE_TRUNC(
+                'MONTH',
+                o.order_purchase_timestamp
+            ) AS DATE
         ) AS order_month,
 
-        COUNT(*) AS total_orders,
+        COUNT(DISTINCT o.order_id) AS total_orders,
 
-        SUM(p.order_revenue) AS total_revenue
+        SUM(oi.price) AS total_revenue
 
     FROM workspace.olist.orders AS o
 
-    INNER JOIN order_payment_summary AS p
-        ON o.order_id = p.order_id
+    INNER JOIN workspace.olist.order_items AS oi
+        ON o.order_id = oi.order_id
 
     WHERE o.order_status = 'delivered'
 
     GROUP BY
         CAST(
-            DATE_TRUNC('MONTH', o.order_purchase_timestamp)
-            AS DATE
+            DATE_TRUNC(
+                'MONTH',
+                o.order_purchase_timestamp
+            ) AS DATE
         )
 ),
 
 date_range AS (
 
-    -- Step 3: Identify first and last months
+    -- Step 2: Identify first and last months
 
     SELECT
         MIN(order_month) AS min_month,
@@ -60,7 +60,7 @@ date_range AS (
 
 calendar_months AS (
 
-    -- Step 4: Generate consecutive calendar months
+    -- Step 3: Generate consecutive calendar months
 
     SELECT
         EXPLODE(
@@ -76,7 +76,7 @@ calendar_months AS (
 
 complete_monthly_revenue AS (
 
-    -- Step 5: Include months with zero orders
+    -- Step 4: Include months with zero orders
 
     SELECT
         c.order_month,
@@ -93,7 +93,7 @@ complete_monthly_revenue AS (
 
 revenue_growth AS (
 
-    -- Step 6: Calculate previous month's revenue using LAG()
+    -- Step 5: Calculate previous month's revenue using LAG()
 
     SELECT
         order_month,
@@ -107,7 +107,7 @@ revenue_growth AS (
     FROM complete_monthly_revenue
 )
 
--- Step 7: Calculate revenue difference and growth percentage
+-- Step 6: Calculate revenue difference and growth percentage
 
 SELECT
     order_month,
@@ -116,8 +116,9 @@ SELECT
 
     ROUND(total_revenue, 2) AS total_revenue,
 
-    ROUND(previous_month_revenue, 2)
-        AS previous_month_revenue,
+    ROUND(
+        previous_month_revenue, 2
+    ) AS previous_month_revenue,
 
     ROUND(
         total_revenue - previous_month_revenue, 2

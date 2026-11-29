@@ -170,6 +170,45 @@ The payment analysis summarizes delivered orders by payment type and examines pa
 
 **Business use:** These results help describe customer payment preferences and installment behavior. Payment value is a different measure from product revenue because it can include freight and other order-level payment components. Payment records are aggregated before joining to orders to avoid join duplication.
 
+### BQ6: Payment Methods and Installment Analysis
+
+The first query summarizes delivered orders by payment type. The second query breaks payment activity down by payment type and installment count.
+
+**Payment type summary (from the Databricks output):**
+
+| Payment type | Orders | Total payment value (BRL) | Average order value (BRL) |
+|---|---:|---:|---:|
+| Credit card | 74,304 | 12,101,094.88 | 162.86 |
+| Boleto | 19,191 | 2,769,932.58 | 144.33 |
+| Voucher | 3,679 | 343,013.19 | 93.24 |
+| Debit card | 1,485 | 208,421.12 | 140.35 |
+
+**Installment examples visible in the second query output:**
+
+| Payment type | Installments | Orders | Total payment value (BRL) | Average order value (BRL) |
+|---|---:|---:|---:|---:|
+| Boleto | 1 | 19,191 | 2,769,932.58 | 144.33 |
+| Credit card | 0 | 2 | 188.63 | 94.32 |
+| Credit card | 1 | 24,711 | 2,366,960.73 | 95.79 |
+| Credit card | 2 | 12,052 | 1,528,581.69 | 126.83 |
+| Credit card | 3 | 10,147 | 1,443,288.05 | 142.24 |
+| Credit card | 4 | 6,882 | 1,127,647.37 | 163.85 |
+| Credit card | 5 | 5,090 | 928,837.73 | 182.48 |
+| Credit card | 6 | 3,800 | 793,288.80 | 208.76 |
+| Credit card | 8 | 4,122 | 1,266,801.58 | 307.33 |
+| Credit card | 10 | 5,137 | 2,114,267.90 | 411.58 |
+
+**Business insights:**
+- Credit cards dominate the payment mix, with 74,304 orders and BRL 12.10 million in total payment value in the displayed summary.
+- Boleto is the second most frequently used payment type, with 19,191 orders.
+- Voucher has the lowest average order value among the four payment types shown, at BRL 93.24.
+- In the installment breakdown shown, credit-card order value and average order value vary across installment counts. For example, the displayed 10-installment group has an average order value of BRL 411.58.
+- Installment patterns can help describe how customers finance purchases, but these descriptive results do not establish why a customer selected a particular payment option.
+
+**Scope note:** The first screenshot shows all four payment types. The second screenshot is a partial view of the installment breakdown (rows 1–15), so the examples above are not an exhaustive installment summary.
+
+**Metric note:** Payment value is not interchangeable with product revenue calculated from `order_items.price`; payment value can include freight and other payment components.
+
 ### BQ7: Month-over-Month Revenue Growth
 
 The validated query generates a continuous monthly calendar, includes months with zero delivered orders, and calculates previous-month revenue, revenue difference, and month-over-month growth.

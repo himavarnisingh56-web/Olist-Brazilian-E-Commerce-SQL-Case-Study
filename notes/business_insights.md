@@ -46,7 +46,7 @@ The monthly revenue query calculates product revenue from delivered orders, the 
 
 The category analysis ranks product categories by revenue and also reports distinct orders and items sold.
 
-**Business use:** Comparing revenue, order count, and item volume helps distinguish categories that generate high sales value from categories that sell a larger number of items. The query joins the category translation table, so products without a matching translation may not appear in the category output unless handled separately.
+**Business use:** Comparing revenue, order count, and item volume helps distinguish categories that generate high sales value from categories that sell a larger number of items. The query uses a LEFT JOIN to the category translation table and fallback labels for untranslated or missing category names, preventing those products from being dropped solely because a translation is unavailable.
 
 ### BQ2: Top 10 Product Categories by Revenue
 

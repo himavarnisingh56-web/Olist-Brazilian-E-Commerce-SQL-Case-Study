@@ -1,6 +1,4 @@
 
-%sql
-
 SELECT
     ct.product_category_name_english AS product_category,
 

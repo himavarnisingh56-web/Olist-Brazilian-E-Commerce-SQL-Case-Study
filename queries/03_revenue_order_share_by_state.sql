@@ -1,6 +1,4 @@
 
-%sql
-
 WITH state_metrics AS (
 
     SELECT

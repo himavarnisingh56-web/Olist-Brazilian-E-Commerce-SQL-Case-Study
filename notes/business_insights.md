@@ -77,6 +77,33 @@ The state analysis calculates delivered-order revenue and order count by custome
 
 **Business use:** Comparing revenue share with order share helps identify states whose contribution to revenue is proportionally higher or lower than their contribution to order volume. The result can guide regional market analysis.
 
+### BQ3: Revenue and Order Share by State
+
+The state-level analysis calculates delivered-order product revenue, distinct order counts, and each state's percentage contribution to total revenue and orders.
+
+**Observed results from the visible Databricks output:**
+
+| State | Revenue (BRL) | Orders | Revenue share | Order share |
+|---|---:|---:|---:|---:|
+| SP | 5,067,633.16 | 40,501 | 38.33% | 41.98% |
+| RJ | 1,759,651.13 | 12,350 | 13.31% | 12.80% |
+| MG | 1,552,481.83 | 11,354 | 11.74% | 11.77% |
+| RS | 728,897.47 | 5,345 | 5.51% | 5.54% |
+| PR | 666,063.51 | 4,923 | 5.04% | 5.10% |
+| SC | 507,012.13 | 3,546 | 3.83% | 3.68% |
+| BA | 493,584.14 | 3,256 | 3.73% | 3.37% |
+| DF | 296,498.41 | 2,080 | 2.24% | 2.16% |
+| GO | 282,836.70 | 1,957 | 2.14% | 2.03% |
+| ES | 268,643.45 | 1,995 | 2.03% | 2.07% |
+
+**Business insights:**
+- São Paulo (SP) dominates the displayed state-level results, contributing 38.33% of revenue and 41.98% of delivered orders.
+- Rio de Janeiro (RJ) and Minas Gerais (MG) are the next largest contributors by revenue.
+- SP's order share is higher than its revenue share, indicating its average revenue per order is lower than the overall mix implied by these shares.
+- For most of the other displayed states, revenue share and order share are relatively close, suggesting broadly similar contributions to sales value and order volume.
+
+**Scope note:** The screenshot shows the first 15 rows of the result, not the full state list. The table above records the first 10 visible states only.
+
 ### BQ4: Late Delivery Analysis
 
 The delivery analysis compares actual customer delivery dates with estimated delivery dates and calculates late-delivery percentages by customer state, as well as an overall late-delivery percentage.

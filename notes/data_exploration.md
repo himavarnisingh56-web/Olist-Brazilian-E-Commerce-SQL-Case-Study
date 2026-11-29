@@ -86,8 +86,8 @@ All figures in this check cover orders of every status, because the purpose is t
 ```sql
 -- Confirm which items have no payment record
 SELECT oi.order_id, SUM(oi.price) AS item_value
-FROM order_items oi
-LEFT JOIN order_payments op ON oi.order_id = op.order_id
+FROM workspace.olist.order_items oi
+LEFT JOIN workspace.olist.order_payments op ON oi.order_id = op.order_id
 WHERE op.order_id IS NULL
 GROUP BY oi.order_id;
 ```
